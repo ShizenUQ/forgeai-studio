@@ -38,12 +38,11 @@ class EcjRunner {
         )
 
         val args = mutableListOf(
-            "-11",
+            "-1.8",
             "-nowarn",
             "-proc:none",
             "-encoding", "UTF-8",
-            "-bootclasspath", androidJar.absolutePath,
-            "-classpath", classOutputDir.absolutePath,
+            "-classpath", "${androidJar.absolutePath}${java.io.File.pathSeparator}${classOutputDir.absolutePath}",
             "-d", classOutputDir.absolutePath
         )
         javaFiles.forEach { args.add(it.absolutePath) }
