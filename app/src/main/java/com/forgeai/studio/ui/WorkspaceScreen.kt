@@ -6,12 +6,14 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -36,15 +38,18 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.forgeai.studio.ui.theme.StudioColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WorkspaceScreen(state: StudioUiState, vm: StudioViewModel) {
     val project = state.activeProject ?: return
-    val tabs = listOf("AI Agent", "Live Preview", "Features & UI", "Code & Logs")
+    val tabs = listOf("AI Agent", "Preview", "Features", "Code")
 
     val exportApkLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/vnd.android.package-archive")
@@ -64,11 +69,13 @@ fun WorkspaceScreen(state: StudioUiState, vm: StudioViewModel) {
                     },
                     title = {
                         Column {
-                            Text(project.name, fontWeight = FontWeight.Bold, maxLines = 1)
+                            Text(project.name, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
                                 "${project.packageId} · ${project.template.badge}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = StudioColors.TextMuted
+                                color = StudioColors.TextMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     },
@@ -86,14 +93,21 @@ fun WorkspaceScreen(state: StudioUiState, vm: StudioViewModel) {
                         Tab(
                             selected = state.activeWorkspaceTab == idx,
                             onClick = { vm.setWorkspaceTab(idx) },
-                            text = { Text(label, maxLines = 1) }
+                            text = {
+                                Text(
+                                    label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    fontSize = 12.sp,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         )
                     }
                 }
             }
         },
         bottomBar = {
-            // Persistent Sketchware-style Finish & Build Bar
             Surface(
                 color = StudioColors.SurfaceCard,
                 border = BorderStroke(1.dp, StudioColors.BorderHairline)
@@ -101,46 +115,55 @@ fun WorkspaceScreen(state: StudioUiState, vm: StudioViewModel) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .navigationBarsPadding()
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switch(
                             checked = state.liveSyncEnabled,
-                            onCheckedChange = { vm.toggleLiveSync(it) }
+                            onCheckedChange = { vm.toggleLiveSync(it) },
+                            modifier = Modifier.scale(0.8f)
                         )
-                        Spacer(Modifier.width(6.dp))
                         Text(
-                            if (state.liveSyncEnabled) "Live Sync: ON" else "Live Sync: OFF",
-                            style = MaterialTheme.typography.labelSmall
+                            if (state.liveSyncEnabled) "Live" else "Off",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (state.liveSyncEnabled) StudioColors.AccentEmerald else StudioColors.TextMuted,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         OutlinedButton(
                             enabled = !state.isBuilding,
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                             onClick = {
                                 exportApkLauncher.launch("${project.name.replace(' ', '_')}-release.apk")
                             }
                         ) {
-                            Icon(Icons.Default.FileDownload, contentDescription = null)
+                            Icon(Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Export APK")
+                            Text("Export", fontSize = 12.sp, maxLines = 1, softWrap = false)
                         }
 
                         Button(
                             enabled = !state.isBuilding,
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             onClick = { vm.buildAndInstallDebugApk() },
                             colors = ButtonDefaults.buttonColors(containerColor = StudioColors.AccentEmerald)
                         ) {
                             if (state.isBuilding) {
-                                CircularProgressIndicator(modifier = Modifier.height(16.dp).width(16.dp), strokeWidth = 2.dp)
+                                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             } else {
-                                Icon(Icons.Default.Build, contentDescription = null)
+                                Icon(Icons.Default.Build, contentDescription = null, modifier = Modifier.size(16.dp))
                             }
                             Spacer(Modifier.width(4.dp))
-                            Text("Build & Install")
+                            Text("Build & Run", fontSize = 12.sp, maxLines = 1, softWrap = false)
                         }
                     }
                 }
