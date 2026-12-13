@@ -1,0 +1,13 @@
+*.iml
+.gradle
+local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+app/src/main/assets/sdk/android.jar
+app/src/main/jniLibs/arm64-v8a/libaapt2.so
+app/src/main/jniLibs/armeabi-v7a/libaapt2.so

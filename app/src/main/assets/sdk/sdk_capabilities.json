@@ -1,0 +1,33 @@
+{
+  "compiler": {
+    "javaSourceTarget": "11",
+    "minSdk": 26,
+    "targetSdk": 34,
+    "compileSdk": 34,
+    "buildSystem": "OnDeviceCompiler (aapt2 + ecj + d8 + apksig v1/v2/v3)"
+  },
+  "availablePackages": [
+    "android.app.*",
+    "android.os.*",
+    "android.content.*",
+    "android.content.res.*",
+    "android.view.*",
+    "android.widget.*",
+    "android.graphics.*",
+    "android.media.*",
+    "android.webkit.*",
+    "android.database.sqlite.*",
+    "android.animation.*",
+    "java.lang.*",
+    "java.util.*",
+    "java.io.*",
+    "org.json.*"
+  ],
+  "forbiddenDependencies": [
+    "androidx.*",
+    "com.google.android.material.*",
+    "kotlin.*",
+    "Gradle / Maven external libraries (unless pre-dexed)"
+  ],
+  "notes": "Generated projects compile directly against android.jar API 34 using Java 11 syntax and pure Android Framework widgets/Canvas/WebView without external Gradle dependencies."
+}

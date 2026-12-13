@@ -1,0 +1,9 @@
+-keep class org.eclipse.jdt.** { *; }
+-keep class com.android.tools.r8.** { *; }
+-keep class com.android.apksig.** { *; }
+-keep class com.forgeai.studio.data.** { *; }
+-keep class com.forgeai.studio.agent.** { *; }
+-dontwarn org.eclipse.jdt.**
+-dontwarn com.android.tools.r8.**
+-dontwarn javax.lang.model.**
+-dontwarn java.lang.management.**
