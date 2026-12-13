@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.forgeai.studio"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.forgeai.studio"
